@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <div class="gallery-wrap">
+  <img src="backwards.png" id="backBtn">
+
+  <div class="galler">
+    <div>
+      <span><img src="04f305485f4c5c4236fb86a515baf560.jpg"></span>
+      <span><img src="4148c6ceaa181d4442b1331b15fe233c.jpg"></span>
+      <span><img src="b3a3decf05cc52ec1c535087c28c9321.jpg"></span>
+      <span><img src="e8e2de9450acdc1f0c43c5e974ebed52.jpg"></span>
+    </div>
+    <div>
+      <span><img src="04f305485f4c5c4236fb86a515baf560.jpg"></span>
+      <span><img src="4148c6ceaa181d4442b1331b15fe233c.jpg"></span>
+      <span><img src="b3a3decf05cc52ec1c535087c28c9321.jpg"></span>
+      <span><img src="e8e2de9450acdc1f0c43c5e974ebed52.jpg"></span>  
+    </div>
+  </div>
+
+  <img src="skip.png" id="nextBtn">
+</div>
+<script>
+let scrollcontainer = document.querySelector(".galler");
+let backBtn = document.getElementById("backBtn");
+let nextBtn = document.getElementById("nextBtn");
+
+// Scroll with mouse wheel
+scrollcontainer.addEventListener("wheel", (evt) => {
+    evt.preventDefault();
+    scrollcontainer.scrollLeft += evt.deltaY;
+});
+
+// Scroll with buttons
+backBtn.addEventListener("click", () => {
+    scrollcontainer.scrollLeft -= 200;
+});
+
+nextBtn.addEventListener("click", () => {
+    scrollcontainer.scrollLeft += 200;
+});
+</script>
+</body>
+</html>
